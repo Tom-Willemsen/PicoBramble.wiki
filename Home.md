@@ -1,0 +1,53 @@
+# Introduction
+
+PicoBramble is a library for running Jobs across multiple machines.
+
+## Setup
+The core project consists of three main components:
+
+### Controller node
+This component is responsible for defining a problem in such a way that it can be distributed across a number of computers.
+
+### Master node
+This component is responsible for collating the data that comes back from each job. A simple master node might simply log all incoming data to file(s), whereas a more complicated master node might have some logic to stitch together results from multiple jobs.
+
+### Slave node
+This component runs on each computer that can be used to run jobs. It accepts data from the controller node, performs the job, and sends the result back to the master node.
+
+# Building
+
+Building is performed using [Maven](https://maven.apache.org/). 
+
+## Dependencies
+- The [FST serialization library](https://github.com/RuedigerMoeller/fast-serialization) is used to speed up serialization and deserialization of objects being sent across the network. 
+- [jetty](https://eclipse.org/jetty/) is used to serve the web API.
+
+## Exporting as a runnable `.jar`
+The easiest way to run a PicoBramble cluster is to export two runnable `.jar` archives:
+- `mnode.jar` starts the master node and slave node. 
+- `node.jar` starts a slave node.
+
+# Setup
+
+## Configuration
+
+## Raspberry pi diagnostics
+To use the raspberry pi diagnostics, you will need to run the following commands in your raspberry pi's shell:
+
+`sudo chmod 444 /sys/class/thermal/thermal_zone0/temp`
+
+`sudo chmod 444 /sys/devices/system/cpu/cpufreq/policy0/scaling_cur_freq`
+
+These commands make the system files readable by Java, which will report the temperatures and cpu speeds back to the master node.
+
+# Running
+
+To run a PicoBramble cluster, assuming you have exported two runnable `.jar` archives, run:
+
+`java -jar mnode.jar` on the master node.
+
+`java =jar node.jar 123.123.123.123` on the slave node. The argument is the IP address **of the SLAVE node**. This should be an IP address on which the master/controller nodes can talk to the slave node (it is possible for a slave node to have many IP addresses, only one of which is suitable).
+
+To access the API, navigate to [http://localhost:5802/api/total_job_slots](http://localhost:5802/api/total_job_slots) in a web browser. If everything has been set up correctly, you will see a non-zero number here. If the page doesn't load, then the master/controller nodes haven't been created properly. If you see `0`, then your slave nodes haven't been created properly.
+
+To see the API in a web browser, navigate to `PicoBramble\PicoBrambleWebGUI` and run `python simplewebserver.py`. This should report that it's serving on port 8000. You can now navigate to [http://localhost:8000](http://localhost:8000) in a web browser to see the web interface. Note that `simplewebserver.py` is included for convenience, but any webserver that can serve static files to `localhost` is suitable.
