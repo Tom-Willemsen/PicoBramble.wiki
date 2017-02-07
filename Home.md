@@ -3,13 +3,14 @@
 PicoBramble is a library for running Jobs across multiple machines.
 
 ## Setup
-The core project consists of three main components:
+The core project consists of two main components, performing three primary functions:
 
-### Controller node
-This component is responsible for defining a problem in such a way that it can be distributed across a number of computers.
+### Controller & master node
+The controller node is responsible for defining a problem in such a way that it can be distributed across a number of computers.
 
-### Master node
-This component is responsible for collating the data that comes back from each job. A simple master node might simply log all incoming data to file(s), whereas a more complicated master node might have some logic to stitch together results from multiple jobs.
+The master node is responsible for collating the data that comes back from each job. A simple master node might simply log all incoming data to file(s), whereas a more complicated master node might have some logic to stitch together results from multiple jobs.
+
+The controller and master nodes run together on the same computer.
 
 ### Slave node
 This component runs on each computer that can be used to run jobs. It accepts data from the controller node, performs the job, and sends the result back to the master node.
