@@ -1,6 +1,6 @@
 # Introduction
 
-PicoBramble is a library for running Jobs across multiple machines.
+PicoBramble is a library for running Jobs across multiple machines. It is designed specifically for a cluster of raspberry PIs; most of the functionality should work on any platform, but the diagnostic information (temperature, CPU speed) is very platform specific.
 
 ## Setup
 The core project consists of two main components, performing three primary functions:
