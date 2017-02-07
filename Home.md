@@ -32,6 +32,8 @@ The easiest way to run a PicoBramble cluster is to export two runnable `.jar` ar
 
 ## Configuration
 
+The configuration of the cluster is defined in `PicoBramble\PicoBramble\src\bramble\configuration\BrambleConfiguration.java`. At the very least, in this file, you will need to change `MASTER_NODE_IP` to the IP address of your master node. Remember to re-export both `.jar` files after the configuration is modified.
+
 ## Raspberry pi diagnostics
 To use the raspberry pi diagnostics, you will need to run the following commands in your raspberry pi's shell:
 
