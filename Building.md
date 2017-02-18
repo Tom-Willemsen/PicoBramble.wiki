@@ -11,5 +11,21 @@ Building is performed using [Maven](https://maven.apache.org/).
 
 ## Exporting as a runnable `.jar`
 The easiest way to run a PicoBramble cluster is to export two runnable `.jar` archives:
-- `mnode.jar` starts the a manager node.
-- `node.jar` starts a slave node.
+- `mnode.jar` starts the a manager node. This should call a method which does:
+
+```
+Manager manager = new Manager(new MasterNodeRunner(), new ControllerNodeRunner());
+manager.launchAll();
+```
+
+Where `MasterNodeRunner` and `ControllerNodeRunner` are user defined classes that implement the `IMasterNodeRunner` and `IControllerNodeRunner` interfaces, respectively.
+
+- `node.jar` starts a slave node. This should call a method which does:
+
+```
+SlaveNode slaveNode = new SlaveNode("111.111.111.111", new SlaveNodeRunner());
+slaveNode.run();
+```
+
+Where `SlaveNodeRunner` implements the `ISlaveNodeRunner` interface, and `111.111.111.111` is replaced by the IP address of *THIS* node in string form. This can be passed in as a command line argument, read from a configuration file, or obtained by any other relevant method.
+
